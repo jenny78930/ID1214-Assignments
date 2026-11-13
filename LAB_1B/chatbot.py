@@ -7,7 +7,7 @@ model = AutoModelForSeq2SeqLM.from_pretrained(
     device_map="auto"
 )
 
-instructions = """If the answer is not in the facts, answer 'I do not know.'. Otherwise, answer using the facts below."""
+instructions = """If the answer is not in the facts, answer 'Sorry, I do not know.'. Otherwise, answer using the facts below."""
 
 facts = {
     "role": "I am a geography expert.",
