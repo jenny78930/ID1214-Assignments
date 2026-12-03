@@ -34,6 +34,15 @@ RULES = [
         },
         "diagnosis": "low_fuel",
         "explanation": "The fuel level may be too low."
+    },
+    {
+        "name": "Overheated engine",
+        "conditions": {
+            "engine_temperature_high",
+            "coolant_level_low",
+        },
+        "diagnosis": "overheated_engine",
+         "explanation": "The coolant level may be too low."
     }
 ]
 
@@ -64,8 +73,8 @@ def run_expert_system(facts):
 def main():
     # Initial test case
     facts = {
-        "engine_does_not_crank",
-        "headlights_dim"
+         "engine_temperature_high",
+         "coolant_level_low",
     }
 
     print("Supplied facts:")
