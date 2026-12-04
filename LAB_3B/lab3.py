@@ -36,13 +36,13 @@ RULES = [
         "explanation": "The fuel level may be too low."
     },
     {
-        "name": "Overheated engine",
+        "name": "Stuck steering lock",
         "conditions": {
-            "engine_temperature_high",
-            "coolant_level_low",
+            "steering_wheel_does_not_turn",
+            "ignition_key_does_not_turn"
         },
-        "diagnosis": "overheated_engine",
-         "explanation": "The coolant level may be too low."
+        "diagnosis": "stuck_steering_lock",
+        "explanation": "The steering lock may be stuck, preventing the steering wheel from turning."
     }
 ]
 
@@ -73,8 +73,8 @@ def run_expert_system(facts):
 def main():
     # Initial test case
     facts = {
-         "engine_temperature_high",
-         "coolant_level_low",
+        "steering_wheel_does_not_turn",
+        "ignition_key_does_not_turn"
     }
 
     print("Supplied facts:")
