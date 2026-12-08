@@ -98,9 +98,6 @@ class BDIAgent:
                 return False
         return True
 
-    def plan_cost(self, actions):
-        return sum(0 if a in FREE_ACTIONS else ACTION_COST for a in actions)
-
     def goal_achieved(self, goal, package=None):
         """Check the real state of the world, not just that the plan ran."""
         if goal == "deliver_package":
