@@ -70,21 +70,41 @@ def run_expert_system(facts):
     return diagnoses
 
 
+TEST_CASES = [
+    (
+        "Test A: Starter motor problem",
+        {"engine_does_not_crank", "headlights_normal"},
+    ),
+    (
+        "Test B: Low fuel",
+        {"engine_cranks", "engine_does_not_start", "fuel_gauge_low"},
+    ),
+    (
+        "Test C: New rule (stuck steering lock)",
+        {"steering_wheel_does_not_turn", "ignition_key_does_not_turn"},
+    ),
+    (
+        "Test D: Several rules match (contradictory facts)",
+        {"engine_does_not_crank", "headlights_dim", "headlights_normal"},
+    ),
+]
+
+
 def main():
-    # Initial test case
-    facts = {
-        "steering_wheel_does_not_turn",
-        "ignition_key_does_not_turn"
-    }
+    for name, facts in TEST_CASES:
+        print("=" * 60)
+        print(name)
+        print("=" * 60)
 
-    print("Supplied facts:")
-    for fact in sorted(facts):
-        print(f"- {fact}")
+        print("Supplied facts:")
+        for fact in sorted(facts):
+            print(f"- {fact}")
 
-    print("\nRunning the expert system...\n")
-    diagnoses = run_expert_system(facts)
+        print("\nRunning the expert system...\n")
+        diagnoses = run_expert_system(facts)
 
-    print("Final diagnoses:", diagnoses)
+        print("Final diagnoses:", diagnoses)
+        print()
 
 
 if __name__ == "__main__":
